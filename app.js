@@ -2,6 +2,7 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 
 import { PORT } from './config/env.js';
+import { specs, swaggerUi } from './config/swagger.js';
 
 import userRouter from './routes/user.routes.js';
 import authRouter from './routes/auth.routes.js';
@@ -18,6 +19,13 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(arcjetMiddleware);
 
+// API Documentation
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs, {
+  explorer: true,
+  customCss: '.swagger-ui .topbar { display: none }',
+  customSiteTitle: 'SubTrack API Documentation'
+}));
+
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/users', userRouter);
 app.use('/api/v1/subscriptions', subscriptionRouter);
@@ -26,7 +34,17 @@ app.use('/api/v1/workflows', workflowRouter);
 app.use(errorMiddleware);
 
 app.get('/', (req, res) => {
-    res.send('Welcome to the Subscription Tracker API!');
+    res.json({
+        message: 'Welcome to the SubTrack API!',
+        version: '1.0.0',
+        documentation: '/api-docs',
+        endpoints: {
+            auth: '/api/v1/auth',
+            users: '/api/v1/users',
+            subscriptions: '/api/v1/subscriptions',
+            workflows: '/api/v1/workflows'
+        }
+    });
 });
 
 app.listen(PORT, async () => {

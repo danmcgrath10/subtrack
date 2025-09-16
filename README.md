@@ -52,6 +52,7 @@ SubTrack is a full-featured subscription management platform designed to help us
 - **ESLint** - Code linting and quality assurance
 - **Nodemon** - Development server with hot reloading
 - **dotenv** - Environment variable management
+- **Swagger/OpenAPI** - Interactive API documentation and testing
 
 ## API Endpoints
 
@@ -80,6 +81,11 @@ DELETE /api/v1/subscriptions/:id       - Delete subscription
 ### Workflow Automation
 ```
 POST /api/v1/workflows/subscription/reminder - Trigger reminder workflow
+```
+
+### API Documentation
+```
+GET  /api-docs - Interactive API documentation (Swagger UI)
 ```
 
 ## Data Models
@@ -166,6 +172,11 @@ SMTP_PASS=your-smtp-password
    npm start
    ```
 
+6. **Access API Documentation**
+   - Open your browser and navigate to `http://localhost:3000/api-docs`
+   - Explore the interactive Swagger UI documentation
+   - Test API endpoints directly from the documentation interface
+
 ## Usage Examples
 
 ### Creating a Subscription
@@ -203,6 +214,29 @@ Authorization: Bearer <jwt-token>
   }
 }
 ```
+
+## API Documentation
+
+The SubTrack API includes comprehensive interactive documentation powered by Swagger/OpenAPI 3.0. The documentation provides:
+
+- **Interactive Testing**: Test all endpoints directly from the browser
+- **Request/Response Examples**: Detailed examples for all API operations
+- **Authentication Guide**: Step-by-step instructions for JWT authentication
+- **Schema Definitions**: Complete data models and validation rules
+- **Error Handling**: Comprehensive error response documentation
+
+### Accessing Documentation
+
+1. **Development**: `http://localhost:3000/api-docs`
+2. **Production**: `https://your-domain.com/api-docs`
+
+### Key Features
+
+- **Real-time Testing**: Execute API calls directly from the documentation
+- **Authentication Support**: Built-in JWT token management
+- **Schema Validation**: Visual representation of all data models
+- **Error Codes**: Complete list of HTTP status codes and error responses
+- **Code Generation**: Generate client SDKs in multiple languages
 
 ## Architecture Highlights
 
